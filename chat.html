@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .chat-box { padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+        .msg { padding: 10px 15px; border-radius: 15px; font-size: 13px; max-width: 80%; }
+        .bot { background: #eee; align-self: flex-start; }
+        .user { background: var(--primary); color: white; align-self: flex-end; }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div style="padding: 15px; background: white; border-bottom: 1px solid #eee; font-weight: bold;">
+            <a href="index.html" style="color: black; margin-right: 10px;"><i class="fas fa-arrow-left"></i></a> Senara AI
+        </div>
+
+        <div class="app-content chat-box" id="box">
+            <div class="msg bot">Halo! Aku Senara. Apa yang sedang mengganggu pikiranmu?</div>
+        </div>
+
+        <div style="position: absolute; bottom: 70px; width: 100%; display: flex; padding: 10px; background: white;">
+            <input type="text" id="text" placeholder="Ketik..." style="flex:1; padding: 10px; border-radius: 20px; border: 1px solid #ddd; outline: none;">
+            <button onclick="kirim()" style="margin-left: 5px; background: var(--primary); color: white; border: none; padding: 10px 15px; border-radius: 50%;"><i class="fas fa-paper-plane"></i></button>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item"><i class="fas fa-home"></i>Home</a>
+            <a href="chat.html" class="nav-item active"><i class="fas fa-comment"></i>Chat</a>
+            <a href="relax.html" class="nav-item"><i class="fas fa-leaf"></i>Relax</a>
+        </nav>
+    </div>
+
+    <script>
+        function kirim() {
+            const input = document.getElementById('text');
+            const box = document.getElementById('box');
+            if(!input.value) return;
+
+            box.innerHTML += `<div class="msg user">${input.value}</div>`;
+            input.value = "";
+            box.scrollTop = box.scrollHeight;
+
+            setTimeout(() => {
+                box.innerHTML += `<div class="msg bot">Terima kasih sudah bercerita. Aku mendengarkan...</div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
